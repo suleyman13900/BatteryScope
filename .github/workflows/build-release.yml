@@ -10,17 +10,30 @@ on:
         description: 'Existing tag to publish'
         required: true
         default: 'v1.0.0'
+      runner:
+        description: 'macOS runner label'
+        required: true
+        default: 'macos-26'
+        type: choice
+        options:
+          - macos-26
+          - macos-26-intel
+          - macos-15
+          - macos-15-intel
+          - xcode-27
 
 permissions:
   contents: write
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: ${{ github.event.inputs.runner || 'macos-26' }}
 
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install XcodeGen 2.44.1
         run: |
@@ -64,8 +77,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
-          gh release create "$TAG" \
-            BatteryScope.ipa \
-            --title "$TAG" \
-            --notes "BatteryScope $TAG — unsigned IPA. Sign it with your own certificate before installing." \
-            --verify-tag
+          NOTES="BatteryScope $TAG — unsigned IPA. Sign it with your own certificate before installing."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" BatteryScope.ipa --clobber
+          else
+            gh release create "$TAG" \
+              BatteryScope.ipa \
+              --title "$TAG" \
+              --notes "$NOTES" \
+              --verify-tag
+          fi
