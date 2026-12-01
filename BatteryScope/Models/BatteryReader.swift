@@ -256,7 +256,7 @@ final class BatteryReader {
     // MARK: - Value probing
 
     private static func value(_ raw: [String: Any], _ keys: [String]) -> Any? {
-        IOKitBridge.firstValueForKeys(keys, inDictionary: raw)
+        IOKitBridge.firstValue(forKeys: keys, in: raw)
     }
 
     private static func firstDouble(_ raw: [String: Any], _ keys: [String]) -> Double? {
@@ -293,7 +293,8 @@ final class BatteryReader {
         if let number = any as? NSNumber {
             let cf = number as CFTypeRef
             if CFGetTypeID(cf) == CFBooleanGetTypeID() {
-                return CFBooleanGetValue(cf as! CFBoolean) ? "Yes" : "No"
+                let boolean = unsafeBitCast(cf, to: CFBoolean.self)
+                return CFBooleanGetValue(boolean) ? "Yes" : "No"
             }
             return number.stringValue
         }
