@@ -73,11 +73,11 @@ xcodebuild -exportArchive \
   -exportOptionsPlist ExportOptions.plist
 ```
 
-The signed `.ipa` lands in `build/`.
+Xcode places the built app under `build/`; package and sign it with your own workflow.
 
 ## Releases
 
-Releases contain the prebuilt, signed `BatteryScope.ipa` asset only. This repository does not perform signing or build automation itself.
+Releases contain a built, **unsigned** `BatteryScope.ipa`. This repository does not sign apps. Sign the IPA with your own certificate (for example with SignHub) before installing it on an iPhone.
 
 ## Notes
 

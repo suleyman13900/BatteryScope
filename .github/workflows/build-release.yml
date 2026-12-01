@@ -1,0 +1,64 @@
+name: Build BatteryScope IPA
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen 2.44.1
+        run: |
+          curl -fsSL -o /tmp/xcodegen.zip \
+            https://github.com/yonaskolb/XcodeGen/releases/download/2.44.1/xcodegen.zip
+          unzip -q -o /tmp/xcodegen.zip -d /tmp/xcodegen
+          PREFIX="$HOME/.xcodegen" bash /tmp/xcodegen/xcodegen/install.sh
+          echo "$HOME/.xcodegen/bin" >> "$GITHUB_PATH"
+          "$HOME/.xcodegen/bin/xcodegen" --version
+
+      - name: Generate Xcode project
+        run: xcodegen generate --spec project.yml --project BatteryScope.xcodeproj
+
+      - name: Build unsigned app and package IPA
+        run: |
+          xcodebuild -project BatteryScope.xcodeproj \
+            -scheme BatteryScope \
+            -configuration Release \
+            -destination generic/platform=iOS \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_ENTITLEMENTS= \
+            build
+
+          APP=$(find build/DerivedData/Build/Products/Release-iphoneos \
+            -name BatteryScope.app -type d | head -n 1)
+          if [ -z "$APP" ]; then
+            echo "BatteryScope.app was not produced" >&2
+            exit 1
+          fi
+
+          mkdir -p Payload
+          cp -R "$APP" Payload/BatteryScope.app
+          zip -qr BatteryScope.ipa Payload
+          ls -lh BatteryScope.ipa
+
+      - name: Create release and attach IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" \
+            BatteryScope.ipa \
+            --title "$TAG" \
+            --notes "BatteryScope $TAG — unsigned IPA. Sign it with your own certificate before installing." \
+            --verify-tag
