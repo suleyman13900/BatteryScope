@@ -77,7 +77,9 @@ Xcode places the built app under `build/`; package and sign it with your own wor
 
 ## Releases
 
-Releases contain a built, **unsigned** `BatteryScope.ipa`. This repository does not sign apps. Sign the IPA with your own certificate (for example with SignHub) before installing it on an iPhone.
+**Download the prebuilt IPA:** [BatteryScope-1.0.0.ipa](https://github.com/suleyman13900/BatteryScope/releases/download/v1.0.0/BatteryScope-1.0.0.ipa)
+
+You do not need Xcode or XcodeGen to use the release. The IPA is built by GitHub Actions and attached to the `v1.0.0` release. It is **unsigned**, so sign it with your own certificate (for example with SignHub) before installing it on an iPhone.
 
 ## Notes
 

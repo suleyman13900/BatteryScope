@@ -78,11 +78,14 @@ jobs:
           TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
           NOTES="BatteryScope $TAG — unsigned IPA. Sign it with your own certificate before installing."
+          ASSET="BatteryScope-${TAG#v}.ipa"
+          cp BatteryScope.ipa "$ASSET"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" BatteryScope.ipa --clobber
+            gh release delete-asset "$TAG" BatteryScope.ipa --yes >/dev/null 2>&1 || true
+            gh release upload "$TAG" "$ASSET" --clobber
           else
             gh release create "$TAG" \
-              BatteryScope.ipa \
+              "$ASSET" \
               --title "$TAG" \
               --notes "$NOTES" \
               --verify-tag
