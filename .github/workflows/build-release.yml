@@ -27,6 +27,7 @@ jobs:
           curl -fsSL -o /tmp/xcodegen.zip \
             https://github.com/yonaskolb/XcodeGen/releases/download/2.44.1/xcodegen.zip
           unzip -q -o /tmp/xcodegen.zip -d /tmp/xcodegen
+          mkdir -p "$HOME/.xcodegen"
           PREFIX="$HOME/.xcodegen" bash /tmp/xcodegen/xcodegen/install.sh
           echo "$HOME/.xcodegen/bin" >> "$GITHUB_PATH"
           "$HOME/.xcodegen/bin/xcodegen" --version
