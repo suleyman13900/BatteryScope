@@ -41,10 +41,25 @@ targets:
       - BatteryScope/Views/CapacityRing.swift
       - BatteryScope/Views/RawDumpView.swift
       - BatteryScope/Views/ShareSheet.swift
-    resources:
       - path: BatteryScope/Resources/Assets.xcassets
+        buildPhase: resources
     info:
       path: BatteryScope/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: BatteryScope
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIRequiredDeviceCapabilities:
+          - arm64
     entitlements:
       path: BatteryScope/Resources/BatteryScope.entitlements
     settings:

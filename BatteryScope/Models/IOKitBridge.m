@@ -11,10 +11,10 @@ typedef uint32_t IOOptionBits;
 typedef CFMutableDictionaryRef (*IOServiceMatchingFunc)(const char *name);
 typedef io_service_t (*IOServiceGetMatchingServiceFunc)(mach_port_t masterPort,
                                                         CFDictionaryRef matching);
-typedef kern_return_t (*IORegistryEntryCreateCFPropertyFunc)(io_object_t entry,
-                                                             CFStringRef key,
-                                                             CFAllocatorRef allocator,
-                                                             IOOptionBits options);
+typedef CFTypeRef (*IORegistryEntryCreateCFPropertyFunc)(io_object_t entry,
+                                                         CFStringRef key,
+                                                         CFAllocatorRef allocator,
+                                                         IOOptionBits options);
 typedef kern_return_t (*IOObjectReleaseFunc)(io_object_t object);
 
 static IOServiceMatchingFunc sIOServiceMatching = NULL;
