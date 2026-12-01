@@ -75,29 +75,9 @@ xcodebuild -exportArchive \
 
 The signed `.ipa` lands in `build/`.
 
-## Automated release
+## Releases
 
-Pushing a tag like `v1.0.0` triggers `.github/workflows/release.yml` on a macOS runner. It generates the Xcode project, imports your signing material, archives the app, exports `BatteryScope.ipa`, creates the GitHub Release for that tag and uploads the IPA.
-
-Add these repository secrets first (Settings → Secrets and variables → Actions):
-
-| Secret | Value |
-| --- | --- |
-| `P12_BASE64` | Base64 of your `.p12` certificate (`base64 < cert.p12`) |
-| `P12_PASSWORD` | Certificate password |
-| `PROFILE_BASE64` | Base64 of your `.mobileprovision` profile |
-| `PROFILE_NAME` | The profile's **Name** field, not the filename |
-| `TEAM_ID` | Your Apple Developer Team ID |
-| `KEYCHAIN_PASSWORD` | Optional; any temporary password if omitted |
-
-Optional repository variable: `BUNDLE_ID` (defaults to `com.signhub.batteryscope`).
-
-Then:
-
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
+Releases contain the prebuilt, signed `BatteryScope.ipa` asset only. This repository does not perform signing or build automation itself.
 
 ## Notes
 
