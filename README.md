@@ -45,7 +45,7 @@ You need Xcode 14+ and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 ```bash
 brew install xcodegen
 cd BatteryScope
-xcodegen generate --spec project.yml --project BatteryScope.xcodeproj
+xcodegen generate --spec project.yml
 open BatteryScope.xcodeproj
 ```
 

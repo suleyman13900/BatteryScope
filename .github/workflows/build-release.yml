@@ -46,7 +46,7 @@ jobs:
           "$HOME/.xcodegen/bin/xcodegen" --version
 
       - name: Generate Xcode project
-        run: xcodegen generate --spec project.yml --project BatteryScope.xcodeproj
+        run: xcodegen generate --spec project.yml
 
       - name: Build unsigned app and package IPA
         run: |
