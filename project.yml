@@ -1,0 +1,53 @@
+name: BatteryScope
+
+options:
+  bundleIdPrefix: com.signhub
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    PRODUCT_BUNDLE_IDENTIFIER: com.signhub.batteryscope
+    PRODUCT_NAME: BatteryScope
+    MARKETING_VERSION: 1.0.0
+    CURRENT_PROJECT_VERSION: 1
+    IPHONEOS_DEPLOYMENT_TARGET: 16.0
+    TARGETED_DEVICE_FAMILY: "1"
+    SWIFT_VERSION: 5.0
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    SWIFT_OBJC_BRIDGING_HEADER: BatteryScope/BatteryScope-Bridging-Header.h
+    ENABLE_PREVIEWS: YES
+
+targets:
+  BatteryScope:
+    type: application
+    platform: iOS
+    sources:
+      - BatteryScope/BatteryScopeApp.swift
+      - BatteryScope/ContentView.swift
+      - BatteryScope/ContentViewModel.swift
+      - BatteryScope/BatteryScope-Bridging-Header.h
+      - BatteryScope/Models/BatterySnapshot.swift
+      - BatteryScope/Models/BatteryReader.swift
+      - BatteryScope/Models/IOKitBridge.h
+      - BatteryScope/Models/IOKitBridge.m
+      - BatteryScope/Utilities/NetworkMonitor.swift
+      - BatteryScope/Utilities/BatteryExporter.swift
+      - BatteryScope/Views/SectionCard.swift
+      - BatteryScope/Views/InfoRow.swift
+      - BatteryScope/Views/ConditionPill.swift
+      - BatteryScope/Views/CapacityRing.swift
+      - BatteryScope/Views/RawDumpView.swift
+      - BatteryScope/Views/ShareSheet.swift
+    resources:
+      - path: BatteryScope/Resources/Assets.xcassets
+    info:
+      path: BatteryScope/Resources/Info.plist
+    entitlements:
+      path: BatteryScope/Resources/BatteryScope.entitlements
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
